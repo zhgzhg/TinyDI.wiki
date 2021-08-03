@@ -30,27 +30,46 @@ task serializedDIScan(type: JavaExec) {
     // for more info read the javadoc of com.github.zhgzhg.tinydi.build.BuildTimeScan
     args = [ "-od${buildDir}/resources/main", '-bptinydi.helloworld']
 }
-
-task fatJar(type: Jar) {
-    dependsOn serializedDIScan
-    manifest {
-        attributes 'Implementation-Title': 'Jar with Build Time JSON Scan File',
-                'Implementation-Version': archiveVersion
-    }
-    archiveBaseName = project.name + '-all'
-    from {
-        configurations.runtimeClasspath.collect {
-            it.isDirectory() ? it : zipTree(it)
-        }
-    }
-    with jar
-}
+jar.dependsOn(serializedDIScan)
 
 ```
 
-The code above when execited via `gradlew fatJar` will create fat jar with "tinydi-scanresult.json" inside. 
+The code above when executed via `gradlew build` will create project's jar with "tinydi-scanresult.json" inside. 
 
 Maven
 -----
 
-tbd
+Add the following fragment to the `pom.xml` file:
+
+```
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.0.0</version>
+            <executions>
+                <execution>
+                    <phase>process-classes</phase>
+                    <goals>
+                        <goal>java</goal>
+                    </goals>
+                </execution>
+            </executions>
+            <configuration>
+                <mainClass>com.github.zhgzhg.tinydi.build.BuildTimeScan</mainClass>
+                <commandlineArgs>-od${project.build.outputDirectory} -bptinydi.helloworld</commandlineArgs>
+                <addResourcesToClasspath>true</addResourcesToClasspath>
+                <!-- Avoid IllegalThreadStateException if you use
+                     ForkJoinPool.commonPool() see:
+                         https://stackoverflow.com/a/25166013/3950982
+                         https://github.com/classgraph/classgraph/issues/221
+                -->
+                <cleanupDaemonThreads>false</cleanupDaemonThreads>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+```
+
+When executed with `mvnw clean package` the produced jar will contain "tinydi-scanresult.json" file inside.
