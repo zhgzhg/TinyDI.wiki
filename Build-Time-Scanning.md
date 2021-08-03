@@ -30,7 +30,25 @@ task serializedDIScan(type: JavaExec) {
     // for more info read the javadoc of com.github.zhgzhg.tinydi.build.BuildTimeScan
     args = [ "-od${buildDir}/resources/main", '-bptinydi.helloworld']
 }
+
+task fatJar(type: Jar) {
+    dependsOn serializedDIScan
+    manifest {
+        attributes 'Implementation-Title': 'Jar with Build Time JSON Scan File',
+                'Implementation-Version': archiveVersion
+    }
+    archiveBaseName = project.name + '-all'
+    from {
+        configurations.runtimeClasspath.collect {
+            it.isDirectory() ? it : zipTree(it)
+        }
+    }
+    with jar
+}
+
 ```
+
+The code above when execited via `gradlew fatJar` will create fat jar with "tinydi-scanresult.json" inside. 
 
 Maven
 -----
