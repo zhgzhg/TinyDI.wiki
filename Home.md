@@ -74,6 +74,8 @@ TinyDI provides 4 annotations, via which the developer marks the application cla
 
 The following are suitable for injection into any `@Supervised` instance:
 
+* `TinyDI` - the dependency injection context (a.k.a. the current instance) where all of the found components eligible for DI are registered
+  * Can be used for programmatic manipulation of the DI-ed components
 * `Environment` - provides the CLI parameters passed to the application, the OS' and JVM's variables
   * An additional config method has to be called so the `Environment` instance can properly know the passed CLI params
 
