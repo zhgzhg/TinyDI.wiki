@@ -79,6 +79,22 @@ The following are suitable for injection into any `@Supervised` instance:
 * `Environment` - provides the CLI parameters passed to the application, the OS' and JVM's variables
   * An additional config method has to be called so the `Environment` instance can properly know the passed CLI params
 
+### Instantiation Strategy (Scope)
+
+TinyDI supports the following instantiation strategies:
+
+* `ScopeDI.SINGLETON` - a particular component will be instantiated only once for the current TinyDI context. The same instance will be given to all components which require it
+* `ScopeDI.PROTOTYPE` - every time a new instance of the component will be created, and given to the elements requiring it.
+
+The default instantiation strategy for the aforementioned annotations (not applicable for `@KnownAs`) is singleton. The `@Registrar` annotation is always instantiated as singleton.
+
+### Naming Strategy
+
+Every annotated component is registered by TinyDI with name which uniquely identifies it. Via this name the component may be requested later for injection by hand, or automatically by TinyDI. The default naming approach used by the library if no name has been specified explicitly is _simple_, and depends on the annotation:
+
+* `@Registrar` and `@Supervised` - the simple class name will be used
+* `@Recorded` - the method name will be used
+
 ### Special Interfaces
 
 * `EntryPoint` - when TinyDI is done scanning and initialising DI-eligible components any of those classes which implement this interface will be executed immediately. The execution order in case more than 1 exist will be undefined. For more information refer to TinyDI's javadocs.
