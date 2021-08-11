@@ -9,7 +9,7 @@ Specifics
 The only supported technique to accomplish DI implemented by the library is via constructors - i.e. it will search for constructor to which will pass (a.k.a. inject) parameters (a.k.a. dependencies). This is deliberate limitation which enforces clarity with less reflection "magic".
 
 The only dependency TinyDI is relying on is [ClassGraph](https://github.com/classgraph/classgraph), used to perform component scanning at run or build time. The latter approach can be used to achieve DI on platforms with limited reflection capabilities - Android, GraalVM native images, etc.
-If you project is relying on JPMS you may need to open the scanned modules for reflection operations both to ClassGraph and TinyDI.
+If your project is relying on JPMS you may need to open the scanned modules for reflection operations both to ClassGraph and TinyDI.
 
 Modus Operandi
 ==============
@@ -72,7 +72,7 @@ TinyDI provides 4 annotations, via which the developer marks the application cla
 
 ### Registered by TinyDI Components
 
-The following are suitable for injection into any `@Supervised` instance:
+The following are suitable for injection into any `@Supervised` or `@Registrar` instance:
 
 * `TinyDI` - the dependency injection context (a.k.a. the current instance) where all of the found components eligible for DI are registered
   * Can be used for programmatic manipulation of the DI-ed components
@@ -86,7 +86,7 @@ TinyDI supports the following instantiation strategies:
 * `ScopeDI.SINGLETON` - a particular component will be instantiated only once for the current TinyDI context. The same instance will be given to all components which require it
 * `ScopeDI.PROTOTYPE` - every time a new instance of the component will be created, and given to the elements requiring it.
 
-The default instantiation strategy for the aforementioned annotations (not applicable for `@KnownAs`) is singleton. The `@Registrar` annotation is always instantiated as singleton.
+The default instantiation strategy for the aforementioned annotations (not applicable for `@KnownAs`) is singleton. The `@Registrar` annotation is always instantiated as `SINGLETON`.
 
 ### Naming Strategy
 
@@ -97,7 +97,7 @@ Every annotated component is registered by TinyDI with name which uniquely ident
 
 ### Special Interfaces
 
-* `EntryPoint` - when TinyDI is done scanning and initialising DI-eligible components any of those classes which implement this interface will be executed immediately. The execution order in case more than 1 exist will be undefined. For more information refer to TinyDI's javadocs.
+* `EntryPoint` - when TinyDI is done scanning and initialising DI-eligible components any of those classes which implement this interface will be executed immediately. The execution order in case more than 1 exist is undefined. For more information refer to TinyDI's javadocs.
 
 
 
