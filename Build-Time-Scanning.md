@@ -34,7 +34,60 @@ jar.dependsOn(serializedDIScan)
 
 ```
 
-The code above when executed via `gradlew build` will create project's jar with "tinydi-scanresult.json" inside. 
+The code above when executed via `gradlew build` will create project's jar with "tinydi-scanresult.json" inside.
+
+
+### Android
+
+TinyDI provides the `tinydi.android-json-scan-appender-plugin` which interacts with the Android Gradle Plugin (AGP) in order to generate static scan JSON results during compilation. In this scenario the "tinydi-scanresult.json" will be written in the "_src/main/assets_" directory of the project.
+
+The plugin can be used in the following way:
+
+_build.gradle_:
+```
+buildscript {
+  dependencies {
+    classpath 'com.github.zhgzhg.tinydi:android-json-scan-appender-plugin:0.2.0'
+  }
+}
+```
+
+app's _build.gradle_:
+```
+plugins {
+  id 'com.android.application'
+  id 'tinydi.android-json-scan-appender-plugin'
+}
+
+tinidiStaticJsonScanForAndroid {
+    scanArgs = [ "-bptinydi.helloworld" ]
+}
+```
+
+The `tinidiStaticJsonScanForAndroid` extension block supports the following options:
+* scanArgs - an array of additional parameters passed to the _com.github.zhgzhg.tinydi.build.BuildTimeScan_ utility
+* buildTargets - an array of build targets activating the plugin. By default is `[ "Debug", "Release" ]`.
+* cleanProducedAssets - boolean flag, which if set will remove the generated scan JSON file from the assets directory. By default is `true`.
+* removeClassPathInfo - boolean flag, which if set will remove the overridden classpath data from the scan JSON file. By default is `true`.
+
+It is recommended to combine the plugin with desugared Java 11 language features (which requires AGP 7+ and Gradle 7+):
+
+app's _build.gradle_:
+```
+android {
+  // ...
+  compileOptions {
+    coreLibraryDesugaringEnabled true
+    sourceCompatibility JavaVersion.VERSION_11
+    targetCompatibility JavaVersion.VERSION_11
+  }
+  dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.5'
+  }
+  // ...
+}
+```
+ 
 
 Maven
 -----
