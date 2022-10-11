@@ -82,7 +82,7 @@ android {
     targetCompatibility JavaVersion.VERSION_11
   }
   dependencies {
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.1.6'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.2.2'
   }
   // ...
 }
