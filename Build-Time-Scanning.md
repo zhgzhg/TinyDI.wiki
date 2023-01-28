@@ -47,7 +47,7 @@ _build.gradle_:
 ```
 buildscript {
   dependencies {
-    classpath 'com.github.zhgzhg.tinydi:android-json-scan-appender-plugin:0.2.1'
+    classpath 'com.github.zhgzhg.tinydi:android-json-scan-appender-plugin:0.2.3'
   }
 }
 ```
