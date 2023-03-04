@@ -47,7 +47,7 @@ _build.gradle_:
 ```
 buildscript {
   dependencies {
-    classpath 'com.github.zhgzhg.tinydi:android-json-scan-appender-plugin:0.2.3'
+    classpath 'com.github.zhgzhg.tinydi:android-json-scan-appender-plugin:0.3.0'
   }
 }
 ```
@@ -82,7 +82,7 @@ android {
     targetCompatibility JavaVersion.VERSION_11
   }
   dependencies {
-    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:1.2.2'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.2'
   }
   // ...
 }
