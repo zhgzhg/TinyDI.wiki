@@ -11,6 +11,8 @@ The only supported technique to accomplish DI implemented by the library is via 
 The only dependency TinyDI is relying on is [ClassGraph](https://github.com/classgraph/classgraph), used to perform component scanning at run or build time. The latter approach can be used to achieve DI on platforms with limited reflection capabilities - Android, GraalVM native images, etc.
 If your project is relying on JPMS you may need to open the scanned modules for reflection operations both to ClassGraph and TinyDI.
 
+TinyDI is compiled under Java 11, hence it is compatible with the JVMs from that and the later versions. Projects explicitly using the JPMS have open themselves for reflection to the TinyDI's module - for e.g. `opens my.app.helloworld to com.github.zhgzhg.tinydi.tinydi;`.
+
 Modus Operandi
 ==============
 
