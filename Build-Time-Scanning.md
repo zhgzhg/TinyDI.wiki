@@ -41,7 +41,7 @@ The code above when executed via `gradlew build` will create project's jar with 
 
 TinyDI provides the `tinydi.android-json-scan-appender-plugin` which interacts with the Android Gradle Plugin (AGP) in order to generate static scan JSON results during compilation. In this scenario the "tinydi-scanresult.json" will be written in the "_src/main/assets_" directory of the project.
 
-The plugin requires AGP v4.2 or later, and can be used in the following way:
+The plugin requires AGP v7.4.1 or later, and can be used in the following way:
 
 _build.gradle_:
 ```
