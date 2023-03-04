@@ -87,6 +87,9 @@ android {
   // ...
 }
 ```
+
+#### JPMS
+For compatility reasons `tinydi.android-json-scan-appender-plugin` does not define a named JPMS module, however it declares an automatic module name called `com.github.zhgzhg.tinydi.android_json_scan_appender_plugin`.
  
 
 Maven
@@ -126,3 +129,5 @@ Add the following fragment to the `pom.xml` file:
 ```
 
 When executed with `mvnw clean package` the produced jar will contain "tinydi-scanresult.json" file inside.
+
+
